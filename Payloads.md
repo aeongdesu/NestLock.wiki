@@ -45,6 +45,9 @@ Both are overridable with repo variables of the same name.
 BakaSU publishes `sparrow-<commit>` tags, so `latest` always resolves to the
 newest build and the URL never needs editing.
 
+The GhostLock tag is named `pre-release` but is published as a normal release,
+so both `latest` and the explicit tag resolve.
+
 ## Updating a payload
 
 1. Build and test the new payload in its source repo.
