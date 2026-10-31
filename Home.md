@@ -40,19 +40,13 @@ LKM checks the manager APK signature, so replacing it breaks recognition.
 
 ## Start on boot
 
-On by default. The switch only controls the automatic path.
+Off by default. The switch only controls the automatic path; manual **Root**
+always works.
 
-Turning it off cancels the boot job and the watchdog. Manual **Root** still
-works.
-
-The vendor blocks third-party boot broadcasts, so the trigger is a persisted
-`JobScheduler` job, not a `BOOT_COMPLETED` receiver. The receiver exists but
-only schedules the job.
+The trigger is a persisted `JobScheduler` job, not a `BOOT_COMPLETED` receiver:
+the vendor blocks third-party boot broadcasts.
 
 ## Root log
 
-The log lives at `files/root.log` inside the app sandbox, capped at 256 KB with
-one rotated file. Long-press the **Root log** label to clear it.
-
-It is separate from `SharedPreferences` on purpose: only a short status line is
-stored there.
+`files/root.log`, capped at 256 KB with one rotated file, cleared on each new
+boot. Long-press the **Root log** label to clear it manually.

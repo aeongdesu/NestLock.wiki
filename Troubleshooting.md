@@ -2,9 +2,9 @@
 
 ## Root button does nothing
 
-Check the root log. If the last line is `queued manual root attempt`, the job
-was scheduled but has not run yet; the UI stays in the foreground on purpose,
-and the exploit runs in its own `:exploit` process.
+Check the root log. If the last line is `scheduled manual root attempt`, the
+job is queued and runs within a few seconds; the status shows `Starting` until
+then. The exploit runs in its own `:exploit` process.
 
 If there is no new line at all, notifications may be blocked and the app may be
 in a stopped state. Open the app once after installing.
