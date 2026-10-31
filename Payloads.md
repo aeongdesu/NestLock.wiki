@@ -37,16 +37,13 @@ CI passes the current tags:
 
 | Source | Tag |
 |---|---|
-| GhostLock fork | `pre-release` |
+| GhostLock fork | `latest` (default) |
 | BakaSU fork | `latest` (default) |
 
 Both are overridable with repo variables of the same name.
 
 BakaSU publishes `sparrow-<commit>` tags, so `latest` always resolves to the
 newest build and the URL never needs editing.
-
-The GhostLock tag is named `pre-release` but is published as a normal release,
-so both `latest` and the explicit tag resolve.
 
 ## Updating a payload
 
