@@ -89,6 +89,41 @@ separate from NestLock.
 The failure counter pauses the automatic path after three attempts. If the
 device still loops, boot safe mode and clear app data or uninstall the APK.
 
+## Soft reboot leaves the headset at 5 fps
+
+**Symptom:** after `ksud soft-reboot` (manager *Reboot → Soft reboot*), the
+loading screen and the VR shell stutter badly. It does not recover.
+
+Check the compositor:
+
+```sh
+adb logcat -d | grep PxrMetric | tail -3
+```
+
+A broken compositor reports `FPS=5/90` with `FrmLate=85`, while `FrmCpu` and
+`FrmGpu` stay low (around 1.5 ms and 3.5 ms). Frames are cheap but almost never
+submitted — the VR shell is starving, not slow.
+
+**Cause:** `soft-reboot` is not a reboot. It runs `stop`, `post-fs-data`, then
+`start`, so every Android service is torn down and restarted without the
+boot-time ordering the VR stack expects. SurfaceFlinger, the panel and the GPU
+all come back healthy (verified: display on, vsync 11111111 ns = 90 Hz, all
+`com.pvr.vrshell` layers present), but Pico's VR compositor does not re-arm its
+frame timing against reused display hardware.
+
+**Not fixable from this app or the LKM.** It is vendor behaviour, not a fault in
+ksud (which matches upstream KernelSU) or in the kernel module. These were tried
+and did not help:
+
+| Attempt | Result |
+|---|---|
+| Panel off/on (`KEYCODE_SLEEP` then `KEYCODE_WAKEUP`) | no change |
+| A second `stop; start` | no change |
+| Restart the QTI display composer | denied by SELinux, even for root |
+
+**Workaround:** use a real reboot (`reboot` or manager *Reboot → Reboot*) on this
+headset. It costs a few seconds more and leaves a working compositor.
+
 ## ADB shows "error: closed" during install
 
 The headset's adb server sometimes drops large streamed installs. Retry with:
